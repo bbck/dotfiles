@@ -82,10 +82,12 @@ hl.bind(mainMod .. " + escape", hl.dsp.exec_cmd("hyprctl kill"))
 hl.bind(mainMod .. " + q", hl.dsp.window.close())
 hl.bind(mainMod .. " + s", hl.dsp.exec_cmd(noctalia .. "panel-open session"))
 
-hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
-hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
+-- layoutmsg focus respects scrolling.wrap_focus; the generic focus dispatcher
+-- falls back to the nearest visible window (incl. other monitors) at the edges
+hl.bind(mainMod .. " + h", hl.dsp.layout("focus l"))
+hl.bind(mainMod .. " + l", hl.dsp.layout("focus r"))
+hl.bind(mainMod .. " + j", hl.dsp.layout("focus d"))
+hl.bind(mainMod .. " + k", hl.dsp.layout("focus u"))
 hl.bind(mainMod .. " + SHIFT + h", hl.dsp.layout("swapcol l"))
 hl.bind(mainMod .. " + SHIFT + l", hl.dsp.layout("swapcol r"))
 hl.bind(mainMod .. " + SHIFT + j", hl.dsp.layout("swapcol r"))
